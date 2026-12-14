@@ -1,167 +1,60 @@
-# IESA (Intelligent Energy System Analytics) Dashboard
+# IESA: Intelligent Energy Scenario Analysis
 
-A comprehensive energy analytics and visualization platform built with Streamlit, providing insights into energy consumption, predictions, and scenario analysis.
+One Streamlit app for exploring Pakistan's energy data: a dashboard, a board
+builder, scenario analysis with k-means, a prediction engine, WisRule wisdom
+mining, an AI assistant and a data checker.
 
-## 🌟 Features
+The app needs no database. Every page runs on the sample CSV files in
+`sample_data/`, and every page lets a visitor download a sample file and
+upload their own version in its place. Uploads live in the visitor's browser
+session only.
 
-- **Interactive Dashboard**: Real-time energy data visualization
-- **Data Planning**: Advanced data management and planning tools
-- **Scenario Analysis**: K-means clustering based scenario analysis
-- **Wisdom Mining**: Deep insights and pattern recognition
-- **Prediction Engine**: AI-powered energy consumption predictions
-- **Personalized Recommendations**: Customized energy optimization suggestions
+## Run it locally
 
-## 📋 Prerequisites
-
-- Python 3.8 or higher
-- MySQL Server 8.0 or higher
-- Git
-
-## 🚀 Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/IESA.git
-   cd IESA/Streamlit_Dashboards
-   ```
-
-2. **Create and activate a virtual environment**
-   ```bash
-   # Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-
-   # Linux/Mac
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. **Install required packages**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Database Setup**
-   - Install MySQL Server if not already installed
-   - Create a new database named `iesa_db`
-   - Update database credentials in `mysql_con.py`:
-     ```python
-     host="localhost"
-     port="3306"
-     user="your_username"
-     passwd="your_password"
-     db="iesa_db"
-     ```
-
-## 🏗️ Project Structure
-
-```
-IESA/
-├── Streamlit_Dashboards/
-│   ├── iesa_dashboard.py          # Main dashboard
-│   ├── iesa_data_planner.py       # Data planning module
-│   ├── iesa_scenerio_analysis.py  # Scenario analysis
-│   ├── iesa_wisdom_mining.py      # Wisdom mining module
-│   ├── iesa_prediction_engine.py  # Prediction engine
-│   ├── mysql_con.py              # Database connectivity
-│   ├── utils/                    # Utility functions
-│   ├── chart_images/             # Generated charts
-│   ├── logs/                     # Application logs
-│   └── images/                   # Static images
+```bash
+cd Streamlit_Dashboards
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## 🚀 Running the Application
+The AI features (scenario analysis text and the assistant) need a Groq API
+key. Put it in a `.env` file next to `app.py`:
 
-1. **Start the application**
-   ```bash
-   streamlit run iesa_dashboard.py
-   ```
-
-2. **Access the dashboard**
-   - Open your web browser
-   - Navigate to `http://localhost:8501`
-
-## 🔧 Configuration
-
-### Environment Variables
-Create a `.env` file in the root directory with the following variables:
 ```
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=your_username
-DB_PASSWORD=your_password
-DB_NAME=iesa_db
+GROQ_API_KEY=your_key_here
+# optional, defaults to openai/gpt-oss-120b
+# GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-### Logging Configuration
-Logs are stored in the `logs/` directory. Configure logging levels in `utils/logger.py`.
+Without a key the rest of the app still works, and the AI buttons explain
+what is missing.
 
-## 📊 Features in Detail
+## Deploy on Streamlit Community Cloud
 
-### Dashboard
-- Real-time energy consumption visualization
-- Interactive charts and graphs
-- Customizable date ranges
-- Export functionality
+1. New app, repository `Yasir-Khan-7/IESA`, branch `main`.
+2. Main file path: `Streamlit_Dashboards/app.py`.
+3. Under Advanced settings, Secrets, add `GROQ_API_KEY = "your_key_here"`.
 
-### Data Planner
-- Data import/export capabilities
-- Data validation and cleaning
-- Custom data transformations
+All pages are served from that one address.
 
-### Scenario Analysis
-- K-means clustering for pattern recognition
-- Multiple scenario comparison
-- What-if analysis
+## How the code is organised
 
-### Wisdom Mining
-- Pattern recognition
-- Trend analysis
-- Anomaly detection
+| Path | What it holds |
+| --- | --- |
+| `app.py` | The single entry point. Registers every page with `st.navigation`. |
+| `views/` | One file per page. |
+| `core/ui.py` | Shared styling: page header, cards, chart look. |
+| `core/charts.py` | Chart builders. |
+| `core/data.py` | The data layer: sample CSVs or the visitor's uploads. |
+| `core/llm.py` | Calls to the language model (Groq). |
+| `core/report.py` | PDF reports. |
+| `core/wisrule.py` | The WisRule rule mining algorithm. |
+| `sample_data/` | The sample tables as CSV. |
+| `.streamlit/config.toml` | Colours and fonts. A copy sits at the repository root for Streamlit Cloud. |
 
-### Prediction Engine
-- Machine learning based predictions
-- Multiple forecasting models
-- Accuracy metrics
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Authors
-
-- Your Name - Initial work
-
-## 🙏 Acknowledgments
-
-- Streamlit team for the amazing framework
-- All contributors who have helped shape this project
-
-## 📞 Support
-
-For support, email your-email@example.com or create an issue in the repository.
-
-## 🔄 Updates
-
-### Latest Updates
-- Added K-means clustering for scenario analysis
-- Implemented new prediction models
-- Enhanced dashboard UI/UX
-
-### Planned Features
-- Real-time data streaming
-- Advanced machine learning models
-- Mobile application support
-
----
-
-⭐ Star this repository if you find it useful! Contribution is also apprecaited 
-Long Live Pakistan
+The `iesa_*.py` files and the other scripts in this folder are the original
+standalone pages. They needed a local MySQL database and started each other
+with `streamlit run`, so they are kept for reference only and are not used by
+`app.py`.

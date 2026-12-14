@@ -1,2 +1,27 @@
+# Look and feel for the IESA app: neutral surfaces with the original IESA
+# mint-to-teal gradient, blue and red inside the charts.
+
 [theme]
-base="light"
+base = "light"
+primaryColor = "#0a7a86"
+backgroundColor = "#f7f8f7"
+secondaryBackgroundColor = "#eef1ef"
+textColor = "#101814"
+linkColor = "#0b6f78"
+borderColor = "#dde2de"
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = 600
+baseRadius = "8px"
+buttonRadius = "8px"
+showWidgetBorder = true
+chartCategoricalColors = ["#17a398", "#2563d9", "#dc3f34", "#7a4fd6", "#c98500", "#d9488b", "#4c9a2a"]
+
+[theme.sidebar]
+backgroundColor = "#17908f"
+secondaryBackgroundColor = "#3da38f"
+textColor = "#ffffff"
+borderColor = "#8fd0c3"
+
+[client]
+toolbarMode = "minimal"
