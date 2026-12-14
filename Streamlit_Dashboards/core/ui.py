@@ -221,7 +221,7 @@ def tidy(fig: go.Figure, height: int = 380, legend: bool = True) -> go.Figure:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
-    fig.update_xaxes(showgrid=False, automargin=True, tickangle=0, nticks=7, linecolor="#d5dad7")
+    fig.update_xaxes(showgrid=False, automargin=True, nticks=5, linecolor="#d5dad7")
     fig.update_yaxes(gridcolor=GRID, zeroline=False)
     return fig
 
